@@ -1203,7 +1203,7 @@
     try {
       let result = null;
       try {
-        result = await performRemoteFill("floating_button");
+        result = await runManualFill("floating_button");
       } catch (err) {
         console.warn("[AutoForm] floating button fill failed", err);
         result = { error: err?.message || "manual_fill_failed", quota: err?.quota || null };
@@ -1264,6 +1264,24 @@
         resolve(fallback());
       }
     });
+  }
+
+  async function runManualFill(context) {
+    const result = await performRemoteFill(context || "manual-fill");
+    if (result?.applied) {
+      return {
+        filled: result.applied.success || 0,
+        applied: result.applied,
+        quota: result.quota || null,
+        planStatus: result.planStatus || null
+      };
+    }
+    return {
+      error: result?.error || "入力に失敗しました",
+      quota: result?.quota || null,
+      code: result?.code || null,
+      planStatus: result?.planStatus || null
+    };
   }
 
   async function performRemoteFill(context = null) {
@@ -1962,22 +1980,7 @@
       return { applied };
     }
     if (command === "autoform_manual_fill") {
-      return performRemoteFill("manual-fill").then((result) => {
-        if (result?.applied) {
-          return {
-            filled: result.applied.success || 0,
-            applied: result.applied,
-            quota: result.quota || null,
-            planStatus: result.planStatus || null
-          };
-        }
-        return {
-          error: result?.error || "入力に失敗しました",
-          quota: result?.quota || null,
-          code: result?.code || null,
-          planStatus: result?.planStatus || null
-        };
-      });
+      return runManualFill(payload?.context || "manual-fill");
     }
     if (command === "autoform_count_inputs") {
       const count = countEligibleInputs(document);

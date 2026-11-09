@@ -2002,7 +2002,7 @@
       await enableAlwaysOnInjection();
       await injectContentScriptIntoTab(tabId);
       await ensureInjectedToFrames(tabId, [0]);
-      const response = await sendCommandToFrame(tabId, 0, "autoform_manual_fill");
+      const response = await sendCommandToFrame(tabId, 0, "autoform_manual_fill", { context: "popup_manual" });
       if (response?.error && !response?.unreachable) {
         resolvedQuota = response?.quota && typeof response.quota === "object" ? response.quota : null;
         handleManualFillErrorState({
