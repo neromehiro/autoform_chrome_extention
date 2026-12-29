@@ -6,8 +6,7 @@
   const AUTO_BUTTON_STORAGE_KEY = "autoformShowAutoButton";
   const API_KEY_STORAGE_KEY = "aimsalesApiKey";
   const SERVER_BASE =
-    RuntimeConfig?.DEFAULT_SERVER_BASE ||
-    "https://autoform-chrome-extention-server-csasaeerewb7b9ga.japaneast-01.azurewebsites.net/chrome_extension";
+    RuntimeConfig.DEFAULT_SERVER_BASE;
   const DEFAULT_PLAN = "free";
   const PRIORITY_UNLIMITED_THRESHOLD = 10000;
   const PRIORITY_UNLIMITED_LABEL = "∞ ※ 期間限定";

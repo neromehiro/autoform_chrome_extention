@@ -15,8 +15,7 @@ try {
 }
 
 const DEFAULT_SERVER_BASE =
-  RuntimeConfig?.DEFAULT_SERVER_BASE ||
-  "https://autoform-chrome-extention-server-csasaeerewb7b9ga.japaneast-01.azurewebsites.net/chrome_extension";
+  RuntimeConfig.DEFAULT_SERVER_BASE;
 const FALLBACK_ENDPOINTS = {
   formItems: `${DEFAULT_SERVER_BASE}/form_items`,
   envUpload: `${DEFAULT_SERVER_BASE}/env`,

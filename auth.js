@@ -1,7 +1,9 @@
 (() => {
   const DEVICE_TOKEN_KEY = "aimsalesDeviceToken";
-  const DEVICE_TOKEN_ENDPOINT =
-    "https://autoform-chrome-extention-server-csasaeerewb7b9ga.japaneast-01.azurewebsites.net/chrome_extension/device_token";
+  const serverBase = chrome.runtime.getManifest().host_permissions
+    .find((pattern) => pattern.endsWith("/chrome_extension/*"))
+    .slice(0, -2);
+  const DEVICE_TOKEN_ENDPOINT = `${serverBase}/device_token`;
   const INSTALL_ID_STORAGE_KEY = "autoformInstallId";
   const TOKEN_EXP_SLOP_MS = 5 * 60 * 1000; // refresh 5 minutes before expiry
 
@@ -199,6 +201,7 @@
   }
 
   self.DeviceAuth = {
+    serverBase,
     getOrRefreshDeviceToken,
     forceRefreshDeviceToken,
     collectSignals

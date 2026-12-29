@@ -1,6 +1,5 @@
 (() => {
-  const DEFAULT_SERVER_BASE =
-    "https://autoform-chrome-extention-server-csasaeerewb7b9ga.japaneast-01.azurewebsites.net/chrome_extension";
+  const DEFAULT_SERVER_BASE = self.DeviceAuth.serverBase;
   const CACHE_STORAGE_KEY = "aimsalesRuntimeConfigCache";
   const MEMORY_CACHE = new Map();
   const API_KEY_STORAGE_KEY = "aimsalesApiKey";
